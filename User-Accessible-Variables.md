@@ -1,34 +1,64 @@
-
 ***
 # Parameters (p.)
-* A
-* B
-* C
-* D
-* E
-* F
-* G
-* H
-* I
-* J
-* K
-* L
-* M
-* N
-* M
-* N
-* O
-* P
-* Q
-* R
-* S
-* T
-* U
-* V
-* W
-* X
-* Y
-* Z 
+Parameters are those values that are persistently held in memory until changed by a GCode command. The default parameters are all Capital Letters, A, B, C...X, Y, Z.  This parser does not assume the meaning of any letter.  Define these meaning via the machine.json file
+
+From user JavaScript code reference parameters via:
+
+```JavaScript 
+p.A
+```
+
+Setting
+
+```JavaScript
+p.B = 1*2+3;
+```
+
+Reading
+
+```JavaScript
+p.A = p.B + p.C;
+let C = p.A * Math.sin(p.i);
+```
+
+NOTE: Anything that is assigned to in in-line code (p.# =) will automatically be pushed to the command stack and included in the output file. 
+
+```JavaScript  
+<<<p.M=104; p.s=235>>
+  
+Output File Result:
+M104 T235
+```
+
+NOTE: If you reference a parameter in a custom function within userFunctions.js file, in that function you must push the command word to the ref stack.
+
+```JavaScript  
+<<<f.preHeat(235>;>>
+  
+exports.preHeat = function(temp){
+  p.M = 104;
+  p.S = temp;
+  s.ref.push("M");
+  s.ref.push("S");
+}
+
+Output File Result:
+M104 T235
+```
+
+Users can also create custom parameter values on the fly. Once created, they will remain accessible until the post processing terminates. They do not remain persistent across distinct post processor executions.  New parameters are created by assigning p.NewVar = ___. They do not require a Let command.
+
+```JavaScript
+<<<
+p.foo = 2 * 2;
+p.myVar = 3;
+p.X = p.myVar * p.foo;
+console.log("X = "+p.X);
+>>>
+
+Results in "X = 12"
+```
+
 
 
 ***
