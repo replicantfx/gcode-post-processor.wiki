@@ -60,6 +60,8 @@ Results in "X = 12"
 ```
 
 ``` p.frm ``` Feedrate Multiplier
+``` p.exm ``` Extruder Multiplier
+``` p.ssm ``` Spindle Speed Multiplier
 
 
 ***
