@@ -127,8 +127,32 @@ OUTPUT:
 ***
 # Machine (m.)
 
+## ```m.units```
+
+## ```m.axis```
+
+## ```m.distanceMode```
+
+## ```m.eMode```
+
+## ```m.sigFig```
+
+## ```m.transform```
+
 ***
 # Stack (s.)
+
+## ```s.command.raw ``` 
+
+## ```s.command.formatted ``` 
+
+## ```s.comment ``` 
+
+## ```s.words ``` 
+
+## ```s.code ``` 
+
+## ```s.ref ``` 
 
 ***
 # Modifying and Referencing User Variables
