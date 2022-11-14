@@ -1,6 +1,40 @@
 ***
 # Parameters (p.)
+
 Parameters are those values that are persistently held in memory until changed by a GCode command. The default parameters are all Capital Letters, A, B, C...X, Y, Z.  This parser does not assume the meaning of any letter.  Define these meaning via the machine.json file
+
+``` p.frm ``` Feedrate Multiplier
+
+- Multiplication factor applied to feedrate values (F) upon writing to output file.
+- Does not effect F value stored in parameters, nor read/write of F parameter.  Only applied at write time to output file.
+
+### Example
+
+```
+INPUT:
+    G1 X1 F100 ; Line 1
+    <<<p.frm = 0.5;>>>
+    G1 X2 F100 ; Line 3
+
+OUTPUT:
+    G1 X1 F100 ; Line 1
+    G1 X2 F50 ; Line 3
+
+```
+
+``` p.exm ``` Extruder Multiplier
+
+``` p.ssm ``` Spindle Speed Multiplier
+
+
+***
+# Machine (m.)
+
+***
+# Stack (s.)
+
+***
+# Modifying and Referencing User Variables
 
 From user JavaScript code reference parameters via:
 
@@ -58,14 +92,3 @@ console.log("X = "+p.X);
 
 Results in "X = 12"
 ```
-
-``` p.frm ``` Feedrate Multiplier
-``` p.exm ``` Extruder Multiplier
-``` p.ssm ``` Spindle Speed Multiplier
-
-
-***
-# Machine (m.)
-
-***
-# Stack (s.)
