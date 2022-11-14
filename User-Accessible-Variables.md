@@ -81,6 +81,14 @@ OUTPUT:
     M3 S500 ; Line 1
 ```
 
+## ``` p.temp.E ``` Extruder Temperature
+
+## ``` p.temp.B ``` Bed Temperature
+
+## ``` p.temp.C ``` Chamber Temperature
+
+
+
 ***
 # Machine (m.)
 
