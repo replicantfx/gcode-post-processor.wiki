@@ -83,11 +83,46 @@ OUTPUT:
 
 ## ``` p.temp.E ``` Extruder Temperature
 
+### Example
+
+```
+INPUT:
+    M104 S100
+    <<<p.temp.E*=2>>>
+    M104 <<<p.S = p.temp.E>>>
+
+OUTPUT:
+    M104 S100 
+    M104 S200 
+```
+
 ## ``` p.temp.B ``` Bed Temperature
 
+### Example
+
+```
+INPUT:
+    M140 S200
+    <<<p.temp.B/=2>>>
+    M140 <<<p.S = p.temp.B>>>
+
+OUTPUT:
+    M140 S200 
+    M140 S100 
+```
 ## ``` p.temp.C ``` Chamber Temperature
 
+### Example
 
+```
+INPUT:
+    M141 S50
+    M141 <<<p.S = p.temp.C+20>>>
+
+OUTPUT:
+    M141 S50 
+    M141 S70 
+```
 
 ***
 # Machine (m.)
