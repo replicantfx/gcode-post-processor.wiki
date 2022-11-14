@@ -1,7 +1,13 @@
 ***
 # Parameters (p.)
 
-Parameters are those values that are persistently held in memory until changed by a GCode command. The default parameters are all Capital Letters, A, B, C...X, Y, Z.  This parser does not assume the meaning of any letter.  Define these meaning via the machine.json file
+Parameters are those values that are persistently held in memory until changed by a GCode command. The default parameters are all Capital Letters, A, B, C...X, Y, Z. Post Processor does not assume the meaning of any command word except: 
+- Axis letters are defined in machine.json.  
+- "E" is predefined as the Extruder command word. 
+- "F" is predefined as the Feedrate command word.
+- "S" is predefined as the Spindle speed command word when proceeded by an M3 or M4 command word
+
+
 ## ``` p.A - p.Z ``` GCode Word Values
 - All single letters, A-Z are associated with a Gcode word
 
