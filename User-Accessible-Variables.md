@@ -2,8 +2,25 @@
 # Parameters (p.)
 
 Parameters are those values that are persistently held in memory until changed by a GCode command. The default parameters are all Capital Letters, A, B, C...X, Y, Z.  This parser does not assume the meaning of any letter.  Define these meaning via the machine.json file
+## ``` p.A - p.Z ``` GCode Word Values
+- All single letters, A-Z are associated with a Gcode word
 
-``` p.frm ``` Feedrate Multiplier
+### Example
+
+```
+INPUT
+    G1 X0 Y0 <<<p.X=2; p.Y=9;>>>
+    G1 X1 Y1 <<<p.X=p.X*3; p.Y=p.X>>> ; Note, the X parameter in the line is loaded into memory prior to code execution.
+    G1 Y2 <<<p.X=p.X*2>>> ; Since X is not set by this line, the previously loaded value of X is used and due to being 
+                          ; referenced will automatically be added to the output line.
+
+OUTPUT
+    G1 X2 Y9
+    G1 X3 Y3
+    G1 Y6 X4
+```
+
+## ``` p.frm ``` Feedrate Multiplier
 
 - Multiplication factor applied to feedrate values (F) upon writing to output file.
 - Does not effect F value stored in parameters, nor read/write of F parameter.  
@@ -22,7 +39,7 @@ OUTPUT:
     G1 X2 F50 ; Line 3
 ```
 
-``` p.exm ``` Extruder Multiplier
+## ``` p.exm ``` Extruder Multiplier
 
 - Multiplication factor applied to extruder distance (E) upon writing to output file.
 - Does not affect E value stored in parameters, nor read/write of E parameter.  
@@ -41,7 +58,7 @@ OUTPUT:
     G1 X2 F50 ; Line 3
 ```
 
-``` p.ssm ``` Spindle Speed Multiplier
+## ``` p.ssm ``` Spindle Speed Multiplier
 
 - Multiplication factor applied to spindle speed values (S when associated with an M3 or M4 command) upon writing to output file.
 - Does not effect S value stored in parameters, nor read/write of S parameter.  Does not affect any other S value.  
