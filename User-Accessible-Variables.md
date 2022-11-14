@@ -11,7 +11,7 @@ Parameters are those values that are persistently held in memory until changed b
 ## ``` p.A - p.Z ``` GCode Word Values
 - All single letters, A-Z are associated with a Gcode word
 
-### Example
+**Example**
 
 ```
 INPUT
@@ -32,7 +32,7 @@ OUTPUT
 - Does not effect F value stored in parameters, nor read/write of F parameter.  
 - Only applied at write time to output file.
 
-### Example
+**Example**
 
 ```
 INPUT:
@@ -51,7 +51,7 @@ OUTPUT:
 - Does not affect E value stored in parameters, nor read/write of E parameter.  
 - Only applied at write time to output file.
 
-### Example
+**Example**
 
 ```
 INPUT:
@@ -70,7 +70,7 @@ OUTPUT:
 - Does not effect S value stored in parameters, nor read/write of S parameter.  Does not affect any other S value.  
 - Only applied at write time to output file.
 
-### Example
+**Example**
 
 ```
 INPUT:
@@ -83,7 +83,7 @@ OUTPUT:
 
 ## ``` p.temp.E ``` Extruder Temperature
 
-### Example
+**Example**
 
 ```
 INPUT:
@@ -98,7 +98,7 @@ OUTPUT:
 
 ## ``` p.temp.B ``` Bed Temperature
 
-### Example
+**Example**
 
 ```
 INPUT:
@@ -112,7 +112,7 @@ OUTPUT:
 ```
 ## ``` p.temp.C ``` Chamber Temperature
 
-### Example
+**Example**
 
 ```
 INPUT:
