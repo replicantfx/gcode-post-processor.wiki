@@ -6,7 +6,8 @@ Parameters are those values that are persistently held in memory until changed b
 ``` p.frm ``` Feedrate Multiplier
 
 - Multiplication factor applied to feedrate values (F) upon writing to output file.
-- Does not effect F value stored in parameters, nor read/write of F parameter.  Only applied at write time to output file.
+- Does not effect F value stored in parameters, nor read/write of F parameter.  
+- Only applied at write time to output file.
 
 ### Example
 
@@ -19,13 +20,43 @@ INPUT:
 OUTPUT:
     G1 X1 F100 ; Line 1
     G1 X2 F50 ; Line 3
-
 ```
 
 ``` p.exm ``` Extruder Multiplier
 
+- Multiplication factor applied to extruder distance (E) upon writing to output file.
+- Does not affect E value stored in parameters, nor read/write of E parameter.  
+- Only applied at write time to output file.
+
+### Example
+
+```
+INPUT:
+    G1 X1 E100 ; Line 1
+    <<<p.exm = 1.5>>>
+    G1 X2 E150 ; Line 3
+
+OUTPUT:
+    G1 X1 F100 ; Line 1
+    G1 X2 F50 ; Line 3
+```
+
 ``` p.ssm ``` Spindle Speed Multiplier
 
+- Multiplication factor applied to spindle speed values (S when associated with an M3 or M4 command) upon writing to output file.
+- Does not effect S value stored in parameters, nor read/write of S parameter.  Does not affect any other S value.  
+- Only applied at write time to output file.
+
+### Example
+
+```
+INPUT:
+    <<<p.frm = 0.5;>>>
+    M3 S1000 ; Line 1
+
+OUTPUT:
+    M3 S500 ; Line 1
+```
 
 ***
 # Machine (m.)
