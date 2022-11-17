@@ -138,18 +138,67 @@ OUTPUT:
 
 ***
 # Machine (m.)
+## ```m.position```  Current position from machine origin (Home).  Treat as read only.
 
-## ```m.units```
+## ```m.units```  Machine default units (mm or inch)
 
-## ```m.axis```
+```
+    "units":"mm" or "inch"
+```
+
+## ```m.axis```  Defines the axis of the machine
+
+```
+    "axis":{
+        "X":{
+            "home" : 0
+        },
+        "Y":{
+            "home" : 0
+        },
+        "Z":{
+            "home" : 0
+        },
+        "E":{
+            "home" : 0,
+            "extruder" : null   // Identifies axis as extruder
+        }
+    }
+```
 
 ## ```m.distanceMode```
 
+```"
+    distanceMode":"absolute" or "relative"
+```
+
+
 ## ```m.eMode```
+
+```
+    "eMode":"absolute" or "relative"
+```
 
 ## ```m.sigFig```
 
+```
+    "sigFig": 4 // Any real positive number, recommend 4-6
+```
+
 ## ```m.transform```
+
+https://en.wikipedia.org/wiki/Transformation_matrix
+
+```
+    "transform":
+    [
+        [1,     0,      0,      0,      0],
+        [0,     1,      0,      0,      0],
+        [0,     0,      1,      0,      0],
+        [0,     0,      0,      1,      0],
+        [0,     0,      0,      0,      1]
+    ]
+```
 
 ***
 # Stack (s.)
