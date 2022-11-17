@@ -187,9 +187,12 @@ OUTPUT:
 
 ## ```m.transform```
 
-https://en.wikipedia.org/wiki/Transformation_matrix
+Reference:  https://en.wikipedia.org/wiki/Transformation_matrix
+
+This 4x4 matrix is applied to all coordinates in the output file.  Reference the above link for a description of how to use transform matrices.
 
 ```
+DEFAULT:
     "transform":
     [
         [1,     0,      0,      0,      0],
@@ -198,6 +201,16 @@ https://en.wikipedia.org/wiki/Transformation_matrix
         [0,     0,      0,      1,      0],
         [0,     0,      0,      0,      1]
     ]
+
+EXAMPLE SCALE & TRANSLATE:
+    [
+        [Scale X, 0,       0,       0,       Translate X],
+        [0,       Scale Y, 0,       0,       Translate Y],
+        [0,       0,       Scale Z, 0,       Translate Z],
+        [0,       0,       0,       Scale E, Translate E],
+        [0,       0,       0,       0,       1          ]
+    ]
+
 ```
 
 ***
@@ -205,15 +218,35 @@ https://en.wikipedia.org/wiki/Transformation_matrix
 
 ## ```s.command.raw ``` 
 
+Command portion of original input line without any formatting
+
 ## ```s.command.formatted ``` 
+
+Command portion of line, formatted as all caps and no white space
 
 ## ```s.comment ``` 
 
+Comment portion (after ;) of input line without any formatting. 
+
 ## ```s.words ``` 
+
+Command word/value pairs pulled from formatted command
 
 ## ```s.code ``` 
 
+Contents between <<< CODE >>> markers.  Can be multi line.  To executed as JavaScript
+
 ## ```s.ref ``` 
+
+Used by code blocks to communicate back to engine which command words were used.
+
+```
+EXAMPLE
+        p.M = 104;
+        p.S = startValue + (step * Math.floor((p.position.current.Z - zStart)/band));
+        s.ref.push("M");
+        s.ref.push("S");
+```
 
 ***
 # Modifying and Referencing User Variables
