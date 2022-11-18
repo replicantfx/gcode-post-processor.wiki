@@ -1,4 +1,3 @@
-***
 Parameters are those values that are persistently held in memory until changed by a GCode command. The default parameters are all Capital Letters, A, B, C...X, Y, Z. Post Processor does not assume the meaning of any command word except: 
 - Axis letters are defined in machine.json.  
 - "E" is predefined as the Extruder command word. 
