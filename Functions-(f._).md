@@ -1,4 +1,16 @@
-The "f" object contains user definable functions that can be called by the post processor. this post processor ships with the following prebuilt functions:
+The "f" object contains user definable functions that can be called by the post processor. User can create their own functions by assigning a new function to the "f" object:
+
+``` 
+    DEFINED:
+    f.foo = function(){
+        console.log("foo");
+    }
+
+    USED:
+    f.foo();
+```
+
+This post processor ships with a few premade functions:
 
 ## ```f.scale = function (factor, relative = false)```
 
