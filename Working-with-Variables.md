@@ -1,5 +1,7 @@
 # Modifying and Referencing User Variables
 
+The user should note that p, m, s, and f variables are JSON objects.  They can be added to/removed from/modified like any other JSON object.  User made changes are persistent during current execution.
+
 From user JavaScript code reference parameters via:
 
 ```JavaScript 
