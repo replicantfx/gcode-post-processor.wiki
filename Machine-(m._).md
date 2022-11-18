@@ -1,12 +1,18 @@
-## ```m.position```  Current position from machine origin (Home).  Treat as read only.
+## ```m.position```  
 
-## ```m.units```  Machine default units (mm or inch)
+Current position from machine origin (Home).  Treat as read only.
+
+## ```m.units```  
+
+Machine default units (mm or inch)
 
 ```
     "units":"mm" or "inch"
 ```
 
-## ```m.axis```  Defines the axis of the machine
+## ```m.axis```  
+
+Defines the axis of the machine
 
 ```
     "axis":{
