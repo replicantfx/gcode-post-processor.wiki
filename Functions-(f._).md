@@ -1,5 +1,25 @@
 The "f" object contains user definable functions that can be called by the post processor. this post processor ships with the following prebuilt functions:
 
+## ```f.scale = function (factor, relative = false)```
+
+    Input:  factor      An array of scale factors, typically [X,Y,Z,E]
+            relative    If true, factor is multiplied with previous value in transform
+                        If false (default), factor overwites existing value in transform
+    Output:
+            None
+
+    Effect: Modifies the machine transform to scale gcode the prescribed amount
+
+## ``` f.translate = function (factor, relative = false) ```
+
+    Input:  factor      An array of translation factors, typically [X,Y,Z,E]
+            relative    If true, factor is added to previous value in transform
+                        If false (default), factor overwites existing value in transform
+    Output:
+            None
+
+    Effect: Modifies the machine transform to translate gcode the prescribed amount
+
 ## ``` f.tempAtHeight(zStart,startValue,step,band) ```
 
         [    ]              }-band    
