@@ -121,7 +121,9 @@ OUTPUT:
     M141 S70 
 ```
 
-## ``` p.position.current ``` Current Position Relative to Origin or set reference coordinates
+## ``` p.position.current ``` Current Position 
+
+Relative to Origin or set reference coordinates
 
 ```
 INPUT:
@@ -131,4 +133,6 @@ OUTPUT:
     G1 X0 Y0 Z5
 ```
 
-## ``` p.position.offset ``` Offset, when added to machine position, obtains current position
+## ``` p.position.offset ``` Offset
+
+Adding to machine position, obtains current position
