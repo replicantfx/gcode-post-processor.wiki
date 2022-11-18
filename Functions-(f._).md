@@ -1,0 +1,83 @@
+The "f" object contains user definable functions that can be called by the post processor. this post processor ships with the following prebuilt functions:
+
+## ``` f.tempAtHeight(zStart,startValue,step,band) ```
+
+        [    ]              }-band    
+        [    ]              }-band    
+        [    ]     __zStart }-band    
+     ___[####]___  __Bed           
+
+    Input:  zStart:     Starting height in selected units (mm/inch)
+            startValue: The temperature for the extruder to be set to for the first band
+            step:       How much to step temperature with each new band
+            band:       How many units (mm/inch) should be used for each tempStep
+
+    Output:
+            If above zStart     adds "M104 S[temp]" to output command
+            else                adds nothing to output command
+
+    Effect: None
+
+## ``` f.feedrateMultiplyAtHeight(zStart,startValue,step,band) ```
+
+        [    ]              }-band    
+        [    ]              }-band    
+        [    ]     __zStart }-band    
+     ___[####]___  __Bed           
+
+    Input:  zStart:     Starting height in selected units (mm/inch)
+            startValue: The temperature for the extruder to be set to for the first band
+            step:       How much to step temperature with each new band
+            band:       How many units (mm/inch) should be used for each tempStep
+
+    Output: None
+
+    Effect: Feedrate multipier (FRM) is changed to the value indicated.
+            Whenever gcode references the "F" rfxGlobal.parameter (feedrate), the
+            original "F" value is stored in rfxGlobal.parameter but the value
+            output to the new gcode file will be F = (FRM*F).
+    
+            Example:
+            <<< f.feedrateMultiplyAtHeight(0,1.0,-0.1,10) >>> 
+            Input line:     G1 X1 Z50 F100
+
+            -Behind the scenes math:
+                F =   F * FRM
+                F = 100 * (1.0 + (-0.1 * Math.floor((50-0)/10))) 
+                F = 100 * (1.0 - 0.5)
+                F = 100 * 0.5
+                F = 50
+
+            output line     G1 X1 Z50 F50;
+
+## ```f.extruderMultiplyAtHeight(zStart,startValue,step,band) ```
+
+        [    ]              }-band    
+        [    ]              }-band    
+        [    ]     __zStart }-band    
+     ___[####]___  __Bed           
+
+    Input:  zStart:     Starting height in selected units (mm/inch)
+            startValue: The temperature for the extruder to be set to for the first band
+            step:       How much to step temperature with each new band
+            band:       How many units (mm/inch) should be used for each tempStep
+
+    Output: None
+
+    Effect: Extruder multipier (EM) is changed to the value indicated.
+            Whenever gcode references the "E" rfxGlobal.parameter (extruder value), the
+            original "E" value is stored in rfxGlobal.parameter but the value
+            output to the new gcode file will be E = (EM*E).
+    
+            Example:
+            <<< f.extruderMultiplyAtHeight(0,1.0,-0.1,10) >>> 
+            Input line:     G1 X1 Z50 E100
+
+            -Behind the scenes math:
+                E =   E * EM
+                E = 100 * (1.0 + (-0.1 * Math.floor((50-0)/10))) 
+                E = 100 * (1.0 - 0.5)
+                E = 100 * 0.5
+                E = 50
+
+            output line     G1 X1 Z50 E50;  
