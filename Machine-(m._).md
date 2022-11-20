@@ -2,7 +2,7 @@
 
 The machine configuration defaults to:
 
-  * units: "mm",
+  * units: "mm"
 
   * axis:
 
@@ -22,20 +22,20 @@ The machine configuration defaults to:
     }
 ```
 
-  * distanceMode: "absolute",
+  * distanceMode: "absolute"
 
-  * eMode: "absolute",
+  * eMode: "absolute"
 
-  * sigFig: 4,
+  * sigFig: 4
 
   * transform: 
 
 ```
-    [1, 0, 0, 0, 0],
-    [0, 1, 0, 0, 0],
-    [0, 0, 1, 0, 0],
-    [0, 0, 0, 1, 0],
-    [0, 0, 0, 0, 1],
+    [1, 0, 0, 0, 0]
+    [0, 1, 0, 0, 0]
+    [0, 0, 1, 0, 0]
+    [0, 0, 0, 1, 0]
+    [0, 0, 0, 0, 1]
 ```
 
 Users are encouraged to set their own defaults by including the following (Or modification thereof) at the beginning of inut file
