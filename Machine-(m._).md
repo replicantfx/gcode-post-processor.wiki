@@ -1,36 +1,24 @@
+## Default configuration
+
 The machine configuration defaults to:
 
   units: "mm",
 
-  axis: {
+  axis:
 
     X: {
-
       home: 0,
-
     },
-
     Y: {
-
       home: 0,
-
     },
-
     Z: {
-
       home: 0,
-
     },
-
     E: {
-
       home: 0,
-
       extruder: null,
-
-    },
-
-  },
+    }
 
   distanceMode: "absolute",
 
@@ -38,20 +26,46 @@ The machine configuration defaults to:
 
   sigFig: 4,
 
-  transform: [
+  transform: 
 
     [1, 0, 0, 0, 0],
-
     [0, 1, 0, 0, 0],
-
     [0, 0, 1, 0, 0],
-
     [0, 0, 0, 1, 0],
-
     [0, 0, 0, 0, 1],
 
-  ],
+Users are encouraged to set their own defaults by including the following (Or modification thereof)
 
+```
+<<<
+  m.units = "mm";
+  m.transform = [
+    [1, 0, 0, 0, 10],
+    [0, 1, 0, 0, 100],
+    [0, 0, 1, 0, 1000],
+    [0, 0, 0, 1, 0],
+    [0, 0, 0, 0, 1],
+  ];
+  m.axis = {
+    X: {
+      home: 0,
+    },
+    Y: {
+      home: 0,
+    },
+    Z: {
+      home: 0,
+    },
+    E: {
+      home: 0,
+      extruder: null,
+    },
+  };
+  m.distanceMode = "absolute";
+  m.eMode = "absolute";
+  m.sigFig = 4;
+>>>
+```
 
 ## ```m.position```  
 
@@ -71,6 +85,7 @@ Defines the axis of the machine
 
 ```
     "axis":{
+
         "X":{
             "home" : 0
         },
@@ -115,13 +130,13 @@ This 4x4 matrix is applied to all coordinates in the output file.  Reference the
 ```
 DEFAULT:
     "transform":
-    [
+    
         [1,     0,      0,      0,      0],
         [0,     1,      0,      0,      0],
         [0,     0,      1,      0,      0],
         [0,     0,      0,      1,      0],
         [0,     0,      0,      0,      1]
-    ]
+    
 
 EXAMPLE SCALE & TRANSLATE:
     [
