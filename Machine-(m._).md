@@ -2,10 +2,11 @@
 
 The machine configuration defaults to:
 
-  units: "mm",
+  * units: "mm",
 
-  axis:
+  * axis:
 
+```
     X: {
       home: 0,
     },
@@ -19,22 +20,25 @@ The machine configuration defaults to:
       home: 0,
       extruder: null,
     }
+```
 
-  distanceMode: "absolute",
+  * distanceMode: "absolute",
 
-  eMode: "absolute",
+  * eMode: "absolute",
 
-  sigFig: 4,
+  * sigFig: 4,
 
-  transform: 
+  * transform: 
 
+```
     [1, 0, 0, 0, 0],
     [0, 1, 0, 0, 0],
     [0, 0, 1, 0, 0],
     [0, 0, 0, 1, 0],
     [0, 0, 0, 0, 1],
+```
 
-Users are encouraged to set their own defaults by including the following (Or modification thereof)
+Users are encouraged to set their own defaults by including the following (Or modification thereof) at the beginning of inut file
 
 ```
 <<<
