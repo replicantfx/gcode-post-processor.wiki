@@ -1,3 +1,58 @@
+The machine configuration defaults to:
+
+  units: "mm",
+
+  axis: {
+
+    X: {
+
+      home: 0,
+
+    },
+
+    Y: {
+
+      home: 0,
+
+    },
+
+    Z: {
+
+      home: 0,
+
+    },
+
+    E: {
+
+      home: 0,
+
+      extruder: null,
+
+    },
+
+  },
+
+  distanceMode: "absolute",
+
+  eMode: "absolute",
+
+  sigFig: 4,
+
+  transform: [
+
+    [1, 0, 0, 0, 0],
+
+    [0, 1, 0, 0, 0],
+
+    [0, 0, 1, 0, 0],
+
+    [0, 0, 0, 1, 0],
+
+    [0, 0, 0, 0, 1],
+
+  ],
+
+
 ## ```m.position```  
 
 Current position from machine origin (Home).  Treat as read only.
