@@ -14,4 +14,12 @@ Options
   - --out: Optional, Path to output file
   - -o:    Optional, Overide to overwrite the input file in place (Useful for PP in Prusa Slicer)
 
+# Using with PrusaSlicer on Windows
+1. Download and unzip this repository to your local drive.
+2. Navigate to the ./src folder within the unzipped file.
+3. Copy the path to rfxGcodePP.bat
+4. Within PrusaSlicer, navigate to "Print Settings - Output Options - Post-processing scrits"
+5. Paste the path into the Post-processing scripts textbox.
+6. Slice and export files normally.  A command line will pop up to convey post processor messages and when complete, can be closed by pressing any key. The exported file is modified in place and is the same name and location as you choose during export.
+
 # Webbrowser Usage
