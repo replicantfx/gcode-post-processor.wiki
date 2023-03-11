@@ -13,6 +13,8 @@ The "f" object contains user definable functions that can be called by the post 
 
 the "perLine" function is not defined at post processor start.  If it is defined in the input file, it will be executed on every command/comment line processed by the post processor.  Specifically, it will be executed after any other scripts on the line have completed and parameters from the line have been loaded into p. but before the output line is generated.
 
+NOTE: f.perline only effects code that exists after its declaration.
+
 ```
     EXAMPLE:
     f.perLine = function(){
