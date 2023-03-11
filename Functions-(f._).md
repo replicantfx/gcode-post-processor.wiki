@@ -23,6 +23,7 @@ the "perLine" function is not defined at post processor start.  If it is defined
 PerLine is particularly useful when your gcode can place markers
  
 # Prebuilt functions:
+These functions are typically called at layer changes.  For instance, one could insert <<<f.tempAtHeight(zStart,startValue,step,band)>>> on every layer change and build an automatic temperature tower based on the parameters zStart, startValue, step, band.
 
 ## ```f.scale = function (factor, relative = false)```
 
